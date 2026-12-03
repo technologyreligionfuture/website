@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe0b0'/%3E%3Cstop offset='.5' stop-color='%23ff9a8b'/%3E%3Cstop offset='1' stop-color='%23a58cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='%2306070f'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%2305060c' stroke='url(%23g)' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' text-anchor='middle' fill='%23f7f5fb'%3ED%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -41,36 +41,23 @@
      HERO — title, date, time, venue up front
      ============================================================ -->
 <section class="hero" id="top">
+  <!-- The colored glows in the two top corners are drawn in CSS
+       (see "Page background" and "Hero" in style.css) -->
   <div class="wrap hero-inner">
 
-    <!-- Glowing ring with the title inside. The empty elements are the
-         decorative layers (haze, orbit line, glow, rainbow fringe, dark
-         disc), all drawn in CSS: see "Hero" in style.css -->
-    <div class="orb">
-      <span class="orb-haze" aria-hidden="true"></span>
-      <svg class="orb-orbit" viewBox="0 0 1000 420" aria-hidden="true">
-        <ellipse cx="500" cy="210" rx="496" ry="206" />
-        <circle class="ember-glow" cx="815" cy="369" r="16" />
-        <circle class="ember" cx="815" cy="369" r="6" />
-      </svg>
-      <span class="orb-ring" aria-hidden="true"></span>
-      <span class="orb-prism" aria-hidden="true"></span>
-      <span class="orb-disc" aria-hidden="true"></span>
-      <div class="orb-text">
-        <h1 class="hero-title"><em>Dear</em> 2050</h1>
-        <p class="hero-sub">technology, religion,<br><em>&amp; future</em></p>
-      </div>
+    <h1 class="hero-title"><em>Dear</em> 2050</h1>
+    <p class="hero-sub">A conference on technology, religion, and the future</p>
+
+    <div class="hero-details">
+      <p class="hero-facts">
+        <span class="fact-date">Wednesday, December 9, 2026</span>
+        <span class="fact-time">6:30&ndash;8:30 pm</span>
+        <span class="fact-venue">Tibet House US, 22 W 15th St</span>
+      </p>
+      <p class="hero-actions">
+        <a class="btn" href="https://luma.com/3d6lbldg" target="_blank" rel="noopener">RSVP</a>
+      </p>
     </div>
-
-    <p class="hero-facts">
-      <span class="fact-date">Wednesday, December 9, 2026</span>
-      <span class="fact-time">6:30&ndash;8:30 pm</span>
-      <span class="fact-venue">Tibet House US <small>22 W 15th St, New York</small></span>
-    </p>
-
-    <p class="hero-actions">
-      <a class="btn" href="https://luma.com/3d6lbldg" target="_blank" rel="noopener">RSVP</a>
-    </p>
 
   </div>
 </section>
@@ -81,14 +68,26 @@
 <section class="section" id="conference">
   <div class="wrap medium">
     <h2 class="section-title">About the conference</h2>
-    <p>Dear 2050 is an evening conference in New York City, organized by Columbia University students in Professor David Kittay&rsquo;s seminar <em>Technology, Religion, Future</em>. Join us at Tibet House US on Wednesday, December 9, to explore how technology, religion, and human possibility could shape life in 2050 and the choices we make today. Speakers will take up the intersection of AI, consciousness, art &amp; aesthetics, and policy &amp; regulation, followed by discussion.</p>
+    <p>What would you want someone living in 2050 to know about this moment, and what do you hope they&rsquo;ll still have?</p>
+    <p>On Wednesday, December 9, we invite you to Tibet House, New York for an evening conference in New York City, organized by Columbia University students in Professor David Kittay&rsquo;s seminar <em>Technology, Religion, Future</em>. Leading voices from technology, contemplative traditions, psychology, design and tech policy will take on questions like:</p>
+    <!-- One <li> per question -->
+    <ul class="questions">
+      <li>Can a machine have a place in spiritual life?</li>
+      <li>What happens to attention, belief, and community when algorithms change what we see?</li>
+      <li>Which old wisdom will we need most for what&rsquo;s coming?</li>
+      <li>How is AI redefining what it means to be human, now and in the future?</li>
+    </ul>
+    <p>Join us to explore how technology, religion, and human possibility should shape the choices we make today.</p>
   </div>
 </section>
 
 <!-- ============================================================
      SPEAKERS
+     In alphabetical order by last name. Each name links to the
+     speaker's website or profile page.
      To add a speaker: copy one <li class="speaker"> block and give it
-     a unique id. Add a bio as <p class="bio">…</p> under the role.
+     a unique id. Bios are left out for now; to add one, put
+     <p class="bio">…</p> under the role.
      When headshots arrive, put them in assets/img/speakers/ and add
        <img class="avatar" src="assets/img/speakers/FILE.jpg" alt="Photo of NAME">
      as the first line inside each <li class="speaker">.
@@ -96,38 +95,53 @@
 <section class="section" id="speakers">
   <div class="wrap medium">
     <h2 class="section-title">Speakers</h2>
-    <p class="note">More speakers to be announced.</p>
     <ul class="speakers">
 
-      <!-- SPEAKER: Bogna Konior -->
-      <li class="speaker" id="bogna-konior">
+      <!-- SPEAKER: Todd Davies (role from a web search, CONFIRM) -->
+      <li class="speaker" id="todd-davies">
         <div class="speaker-body">
-          <h3>Bogna Konior</h3>
-          <p class="role">Author, <em>The Dark Forest Theory of the Internet</em></p>
+          <h3><a href="https://web.stanford.edu/~davies/" target="_blank" rel="noopener">Todd Davies</a></h3>
+          <p class="role">Associate Director, Symbolic Systems Program, Stanford University</p>
+        </div>
+      </li>
+
+      <!-- SPEAKER: Tjaša Ferme -->
+      <li class="speaker" id="tjasa-ferme">
+        <div class="speaker-body">
+          <h3><a href="https://www.transformatheatre.com/" target="_blank" rel="noopener">Tja&scaron;a Ferme</a></h3>
+          <p class="role">Founding Artistic Director, Transforma Theatre</p>
         </div>
       </li>
 
       <!-- SPEAKER: Joe Hollier -->
       <li class="speaker" id="joe-hollier">
         <div class="speaker-body">
-          <h3>Joe Hollier</h3>
-          <p class="role">Co-founder, Light Phone</p>
+          <h3><a href="https://www.joehollier.com/" target="_blank" rel="noopener">Joe Hollier</a></h3>
+          <p class="role">Artist and co-founder, Light Phone</p>
         </div>
       </li>
 
-      <!-- SPEAKER: Tjasa Ferme -->
-      <li class="speaker" id="tjasa-ferme">
+      <!-- SPEAKER: Bogna Konior -->
+      <li class="speaker" id="bogna-konior">
         <div class="speaker-body">
-          <h3>Tjasa Ferme</h3>
-          <p class="role">Founding Artistic Director, Transforma Theatre</p>
+          <h3><a href="https://bognamk.com/" target="_blank" rel="noopener">Bogna Konior</a></h3>
+          <p class="role">Assistant Professor of Media Theory, NYU Shanghai; author, <em>The Dark Forest Theory of the Internet</em></p>
         </div>
       </li>
 
       <!-- SPEAKER: Tim McHenry -->
       <li class="speaker" id="tim-mchenry">
         <div class="speaker-body">
-          <h3>Tim McHenry</h3>
+          <h3><a href="https://rubinmuseum.org/people/tim-mchenry/" target="_blank" rel="noopener">Tim McHenry</a></h3>
           <p class="role">Curator, Dalai Lama Centre for Tibetan and Indian Ancient Wisdom</p>
+        </div>
+      </li>
+
+      <!-- SPEAKER: Elizabeth Vish (role from a web search, CONFIRM) -->
+      <li class="speaker" id="elizabeth-vish">
+        <div class="speaker-body">
+          <h3><a href="https://securityandtechnology.org/person/elizabeth-vish/" target="_blank" rel="noopener">Elizabeth Vish</a></h3>
+          <p class="role">Cyber policy, Institute for Security and Technology</p>
         </div>
       </li>
 
@@ -137,19 +151,22 @@
 
 <!-- ============================================================
      PROGRAM / SCHEDULE
-     NOT FINAL.
+     From the event brief (Dec 2026).
      ============================================================ -->
 <section class="section" id="program">
   <div class="wrap medium">
     <h2 class="section-title">Program</h2>
-    <p class="note">Full program to be announced.</p>
     <!-- One <li class="slot"> per item: copy a line to add one -->
     <ol class="schedule">
-      <li class="slot"><span class="time">6:30 pm</span> <span class="what">Doors &amp; welcome</span></li>
-      <li class="slot"><span class="time">TBA</span> <span class="what">Speakers &amp; discussion</span></li>
-      <li class="slot"><span class="time">TBA</span> <span class="what">Breakout groups</span></li>
-      <li class="slot"><span class="time">TBA</span> <span class="what">Time capsule premiere &amp; mingling</span></li>
-      <li class="slot"><span class="time">8:30 pm</span> <span class="what">Close</span></li>
+      <li class="slot"><span class="time">6:00 pm</span> <span class="what">Welcome &amp; mingling</span></li>
+      <li class="slot"><span class="time">6:10 pm</span> <span class="what">Introduction by Professor David Kittay</span></li>
+      <li class="slot"><span class="time">6:15 pm</span> <span class="what">Panel I</span></li>
+      <li class="slot"><span class="time">6:45 pm</span> <span class="what">Break</span></li>
+      <li class="slot"><span class="time">6:55 pm</span> <span class="what">Documentary screening</span></li>
+      <li class="slot"><span class="time">7:10 pm</span> <span class="what">Panel II</span></li>
+      <li class="slot"><span class="time">7:45 pm</span> <span class="what">Discussion groups</span></li>
+      <li class="slot"><span class="time">8:05 pm</span> <span class="what">Q&amp;A with all speakers</span></li>
+      <li class="slot"><span class="time">8:20 pm</span> <span class="what">Closing and thanks</span></li>
     </ol>
   </div>
 </section>
@@ -176,8 +193,8 @@
 <section class="section" id="about">
   <div class="wrap medium">
     <h2 class="section-title">About the class</h2>
-    <p>We are students in <em>Technology, Religion, Future</em> (RELI GU4616), a Columbia University seminar led by Professor David Kittay. Each new cohort takes up the same questions: how technology is changing religious and spiritual life, and what the future might hold for both.</p>
-      <p>Each cohort also takes those questions outside the classroom by hosting a public evening in New York City. This year, that evening is Dear 2050: our chance to bring our debates into the real world, and to leave behind a living time capsule of this turning point in human history.</p>
+    <p>We are students in <em>Technology, Religion, Future</em> (RELI GU4616), a Columbia University seminar led by Professor David Kittay. Each new class takes up the same questions: How is technology changing religious and spiritual life? What might the future might hold for both?</p>
+      <p>Each semester, we bring those questions outside the classroom by hosting a public conference in New York City. This year, our conference's theme is <i>Dear 2050</i>. We hope you'll join us to bring our debates into the real world and leave behind a living time capsule of this turning point in human history.</p>
   </div>
 </section>
 
@@ -187,10 +204,10 @@
      ============================================================ -->
 <section class="section flush-top" id="last-year">
   <div class="wrap medium">
-    <h3 class="subhead">Previous years</h3>
+    <h3 class="subhead">Previous events</h3>
     <p>On a rainy December night at Tibet House in New York, over 100 people gathered to explore an urgent question: what do AI and emerging technologies mean for our humanity, our communities, and our sense of the sacred?</p>
     <p class="links">
-      <a href="https://www.technologyreligionfuture.xyz/api/v1/file/8e6b1759-a0f1-4e5a-8c78-cbeb0fe7d88d.pdf" target="_blank" rel="noopener">2025 recap</a>
+      <a href="https://www.technologyreligionfuture.xyz/api/v1/file/8e6b1759-a0f1-4e5a-8c78-cbeb0fe7d88d.pdf" target="_blank" rel="noopener">2025 review</a>
       <a href="https://www.flickr.com/photos/204182893@N07/albums/72177720331823361/" target="_blank" rel="noopener">2025 photos</a>
       <a href="https://www.technologyreligionfuture.xyz/" target="_blank" rel="noopener">2025 website</a>
     </p>
