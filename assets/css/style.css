@@ -1,28 +1,39 @@
 /* ==========================================================
    Dear 2050 — stylesheet
-   Palette sampled from the printed flyer (assets/img/flyer.png)
+   Night-sky look: near-black blue background, sunset (peach / pink)
+   and faintly rainbow glows, white text. All art is drawn in CSS/SVG.
+   To retune the colors, change the variables in :root.
    ========================================================== */
 
 :root {
-  --paper: #fcf8f7;
-  --paper-2: #f3eeec;
-  --white: #fffdfc;
-  --ink: #0b1d4a;
-  --navy: #0f245a;
-  --night: #0a1a44;
-  --muted: #4a5677;
-  --blue: #1f6fd1;
-  --blue-bright: #2f86e8;
-  --blue-soft: #a9cdf3;
-  --blue-faint: #d9e8f8;
-  --rule: rgba(15, 36, 90, 0.85);
-  --rule-light: rgba(15, 36, 90, 0.18);
+  /* Background */
+  --night: #06070f;        /* page background, near black */
+  --night-2: #0c0e1f;      /* slightly lifted panels */
+  --disc: #05060c;         /* dark center of the hero ring */
 
-  --display: "Newsreader", Georgia, "Times New Roman", serif;
-  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Text */
+  --text: #f7f5fb;         /* main text, soft white */
+  --muted: #b3b6d3;        /* secondary text */
+  --cream: #ffeecb;        /* warm highlight (flyer's cream yellow) */
+
+  /* Glow colors */
+  --peach: #ffb98f;
+  --coral: #ff9a8b;
+  --pink: #f48bb8;
+  --violet: #a58cff;
+  --blue: #6f7dff;
+  --periwinkle: #8f97e0;
+
+  --rule: rgba(247, 245, 251, 0.16);
+
+  /* Film grain strength (0 = off) */
+  --grain-specks: 0.1;
+  --grain-stipple: 0.5;
+
+  --display: "Playfair Display", "Didot", "Bodoni MT", Georgia, serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 
   --wrap: 72rem;
-  --narrow: 44rem;
   --gutter: 1.25rem;
 }
 
@@ -30,53 +41,81 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.125rem;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--night);
+  color-scheme: dark;
 }
 
-/* Keep the footer at the bottom of short pages */
-body { min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; }
+body {
+  position: relative;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  /* Keep the footer at the bottom of short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; position: relative; }
+
+/* Page-long background: big, very soft fades of color on near-black, with
+   a dusk fade at the very bottom. Kept deliberately diffuse; the grain
+   below is what gives them texture. */
+body::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70rem 46rem at 50% 30rem, rgba(104, 112, 226, 0.2), transparent 72%),
+    radial-gradient(60rem 50rem at 112% 42%, rgba(196, 120, 190, 0.13), transparent 72%),
+    radial-gradient(60rem 50rem at -14% 60%, rgba(96, 108, 236, 0.17), transparent 72%),
+    radial-gradient(56rem 44rem at 108% 80%, rgba(236, 160, 150, 0.09), transparent 72%),
+    linear-gradient(to bottom, transparent calc(100% - 38rem), rgba(64, 70, 160, 0.45) calc(100% - 10rem), rgba(122, 130, 214, 0.6) 100%);
+}
+
+/* Film grain over the whole page, like last year's artwork. Two layers of
+   the same generated noise: light specks that show on the dark areas, and
+   an "overlay" blend that stipples the colored glows. White text is not
+   affected. To make it stronger or weaker, change the two opacity values
+   (--grain-specks, --grain-stipple) in :root. */
+body::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 5;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2 0 0 0 -0.5  2 0 0 0 -0.5  2 0 0 0 -0.5  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: var(--grain-stipple);
+}
+main::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 5;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 0 0 0 -0.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-specks);
+}
 
 img { max-width: 100%; height: auto; display: block; }
 
-a { color: var(--navy); text-decoration-color: var(--blue-bright); text-underline-offset: 0.2em; }
-a:hover { color: var(--blue); }
-a:focus-visible, .btn:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+a { color: var(--text); text-decoration-color: var(--coral); text-underline-offset: 0.2em; }
+a:hover { color: var(--peach); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 
-h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.1; margin: 0 0 0.5em; }
-h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; margin: 0 0 0.5em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0 0 0.5em; }
+h1, h2 { line-height: 1.1; }
+h3 { line-height: 1.25; }
 
 p { margin: 0 0 1em; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-.wrap.narrow { max-width: var(--narrow); }
 .wrap.medium { max-width: 56rem; }
-.center { text-align: center; }
 
-.skip-link { position: absolute; left: -999px; top: 0; background: var(--navy); color: var(--paper); padding: 0.5rem 1rem; z-index: 100; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--cream); color: var(--night); padding: 0.5rem 1rem; z-index: 100; }
 .skip-link:focus { left: 0; }
-
-/* Letterspaced small caps labels, as on the flyer */
-.eyebrow,
-.kicker,
-.time {
-  font-family: var(--body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.eyebrow { color: var(--blue); margin-bottom: 0.75rem; }
-
 
 /* ---------- Buttons ---------- */
 
@@ -85,189 +124,200 @@ p { margin: 0 0 1em; }
   font-family: var(--body);
   font-weight: 600;
   font-size: 0.9rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  color: #fff;
-  background: var(--blue);
-  border: 1px solid var(--blue);
+  color: #14101f;
+  background: var(--cream);
   border-radius: 999px;
   padding: 0.6em 1.3em;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background 0.15s, box-shadow 0.15s;
 }
-.btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn:hover { color: #14101f; background: #fff; box-shadow: 0 0 1.6rem rgba(255, 226, 190, 0.35); }
 .btn-small { font-size: 0.8rem; padding: 0.45em 1.15em; }
-.btn-large { font-size: 1rem; padding: 0.85em 1.7em; }
-.btn-ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
-.btn-ghost:hover { background: var(--navy); color: var(--paper); border-color: var(--navy); }
 
 /* ---------- Header ---------- */
 
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: var(--night);
-  color: var(--paper);
-  border-bottom: 1px solid rgba(169, 205, 243, 0.18);
+  background: rgba(6, 7, 15, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
 }
 .header-inner { display: flex; align-items: center; gap: 2rem; min-height: 4rem; }
 
 .wordmark {
   font-family: var(--display);
-  font-style: italic;
   font-size: 1.35rem;
-  color: inherit;
+  color: var(--text);
   text-decoration: none;
-  margin: 0;
 }
-.site-header .wordmark:hover { color: var(--blue-soft); }
-.site-header .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
+.wordmark em { font-style: italic; }
+.wordmark:hover { color: var(--peach); }
 
 .site-nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .site-nav a {
   font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  text-decoration: none; color: var(--paper);
+  text-decoration: none; color: var(--text);
   padding: 0.3rem 0;
-  border-bottom: 1px solid transparent;
 }
-.site-nav a:hover { color: var(--blue-soft); }
-.site-nav a[aria-current="page"] { color: var(--paper); border-bottom-color: var(--blue-bright); }
+.site-nav a:hover { color: var(--peach); }
 
-/* ---------- Home hero ---------- */
+/* ---------- Hero ----------
+   A glowing ring (drawn in CSS) with the title inside it, an orbit line
+   around it, then the date / time / venue and the RSVP button. */
 
 .hero {
-  /* Map width, and where New York lands in the hero (the route starts there) */
-  --map-w: max(90rem, 125vw);
-  --ny-x: 70%;
-  --ny-y: 40%;
+  --orb: min(30rem, 76vw);   /* diameter of the dark disc */
   position: relative;
   overflow: hidden;
-  background: var(--night);
-  color: var(--paper);
-  min-height: min(88vh, 56rem);
-  display: flex;
-  align-items: center;
-  padding: 4.5rem 0 5rem;
-}
-/* Background map dims in a tight oval right behind the text */
-.hero-art {
-  position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 24% 44% at 25% 52%, rgba(0, 0, 0, 0.3) 70%, #000 90%);
-  mask-image: radial-gradient(ellipse 24% 44% at 25% 52%, rgba(0, 0, 0, 0.3) 70%, #000 90%);
-}
-.hero-inner { position: relative; z-index: 1; width: 100%; }
-.hero-text { max-width: 44rem; }
-
-/* Dotted world map behind the hero text. New York is at 29.5% across and
-   28.9% down the map image (which is 0.39 times as tall as it is wide). */
-.hero-map {
-  position: absolute;
-  left: calc(var(--ny-x) - var(--map-w) * 0.295);
-  top: calc(var(--ny-y) - var(--map-w) * 0.1127);
-  width: var(--map-w);
-  max-width: none;
-  opacity: 0.55;
-  pointer-events: none;
+  text-align: center;
+  padding: calc(var(--orb) * 0.26) 0 4.5rem;
+  /* a few faint stars */
+  background:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 14%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 58%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 7% 66%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 8%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 84%, rgba(255, 255, 255, 0.45) 50%, transparent 51%);
 }
 
-/* Interactive copy of the map (drawn by the script at the end of index.html) */
-.hero-dots { position: absolute; pointer-events: none; }
-
-/* Airmail route out of New York: navy / paper stripes marching outward */
-.hero-route {
-  position: absolute; left: var(--ny-x); top: var(--ny-y);
-  width: 1px; height: 1px; overflow: visible; pointer-events: none;
+.orb {
+  position: relative;
+  width: var(--orb);
+  aspect-ratio: 1;
+  margin: 0 auto calc(var(--orb) * 0.27);
+  display: grid;
+  place-items: center;
 }
-.hero-route path { fill: none; stroke-width: 3; stroke-dasharray: 12 12; }
-.hero-route .route-a { stroke: var(--night); animation: route-march 1.4s linear infinite; }
-.hero-route .route-b { stroke: var(--paper); stroke-dashoffset: 12; animation: route-march-b 1.4s linear infinite; }
-@keyframes route-march { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
-@keyframes route-march-b { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -12; } }
-.hero-route .pin { fill: #fff; }
-.hero-route .pin-pulse {
-  fill: none; stroke: #fff; stroke-width: 1.5;
-  transform-box: fill-box; transform-origin: center;
-  animation: pin-pulse 2.2s ease-out infinite;
-}
-@keyframes pin-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(4); opacity: 0; } }
-.route-label { fill: #fff; font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; }
-.route-label.route-coords { fill: var(--blue-soft); font-size: 9px; }
+.orb > * { grid-area: 1 / 1; }
+.orb-haze, .orb-ring, .orb-prism, .orb-disc, .orb-orbit { position: absolute; pointer-events: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-route path, .hero-route .pin-pulse { animation: none; }
-  .hero-route .pin-pulse { display: none; }
+/* Wide periwinkle haze behind everything */
+.orb-haze {
+  inset: -70%;
+  background: radial-gradient(closest-side, rgba(120, 128, 255, 0.4), rgba(100, 108, 236, 0.17) 50%, transparent 100%);
 }
 
-.kicker { color: var(--blue); margin: 0 0 1.25rem; }
+/* The thin orbit line with its small ember */
+.orb-orbit {
+  width: 185%; left: -42.5%; top: 50%;
+  transform: translateY(-50%) rotate(-17deg);
+  overflow: visible;
+}
+.orb-orbit ellipse { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.orb-orbit .ember-glow { fill: rgba(255, 150, 90, 0.55); filter: blur(6px); }
+.orb-orbit .ember { fill: #ffc79a; }
+
+/* Soft glow around the disc: warm white at the rim melting through peach
+   and pink into violet and blue. Heavily blurred so there are no bands;
+   the disc's edge sits at 62.5% of this gradient. */
+.orb-ring {
+  inset: -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    transparent 52%,
+    #ffe9c4 61.5%,
+    #ffab82 66%,
+    rgba(246, 128, 150, 0.9) 71%,
+    rgba(214, 130, 214, 0.55) 77%,
+    rgba(140, 134, 255, 0.28) 87%,
+    transparent 100%);
+  filter: blur(calc(var(--orb) * 0.026));
+  /* brighter above and below, dimmer at the sides */
+  -webkit-mask-image: conic-gradient(from -20deg, #000 0 12%, rgba(0, 0, 0, 0.45) 27%, rgba(0, 0, 0, 0.7) 38%, #000 47% 60%, rgba(0, 0, 0, 0.4) 76%, rgba(0, 0, 0, 0.65) 88%, #000);
+  mask-image: conic-gradient(from -20deg, #000 0 12%, rgba(0, 0, 0, 0.45) 27%, rgba(0, 0, 0, 0.7) 38%, #000 47% 60%, rgba(0, 0, 0, 0.4) 76%, rgba(0, 0, 0, 0.65) 88%, #000);
+}
+
+/* Faint rainbow tint just inside the rim */
+.orb-prism {
+  inset: -4%;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #ffa878, #ffe08a, #a4f0bf, #86bcff, #b596ff, #ff94b8, #ffa878);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 78%, #000 90%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 78%, #000 90%, transparent 100%);
+  filter: blur(calc(var(--orb) * 0.025));
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+/* Dark center, with a soft edge so the glow bleeds into it */
+.orb-disc {
+  inset: -3%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--disc) 0 80%, rgba(5, 6, 12, 0.85) 88%, rgba(5, 6, 12, 0) 100%);
+}
+
+.orb-text { position: relative; padding-top: calc(var(--orb) * 0.03); }
 
 .hero-title {
-  font-size: clamp(3.75rem, 10.5vw, 8.5rem);
+  font-size: calc(var(--orb) * 0.17);
+  font-weight: 400;
   white-space: nowrap;
-  line-height: 0.92;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin: 0 0 calc(var(--orb) * 0.035);
+  text-shadow: 0 0 1.5rem rgba(255, 220, 200, 0.25);
+}
+.hero-title em { font-style: italic; }
+
+.hero-sub {
+  font-family: var(--display);
+  font-size: calc(var(--orb) * 0.062);
+  line-height: 1.15;
   letter-spacing: -0.01em;
-  margin: 0 0 1.5rem;
+  color: var(--text);
+  margin: 0;
 }
-.hero-title em { font-family: var(--display); font-style: italic; letter-spacing: -0.03em; }
+.hero-sub em { font-style: italic; }
 
-.hero-sub { font-family: var(--display); font-weight: 500; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.25; max-width: 48rem; text-wrap: balance; color: var(--paper); margin-bottom: 2.25rem; }
+.hero-inner { position: relative; }
 
-.hero-facts {
-  margin: 0 0 2.5rem;
-  padding-top: 1.4rem;
-  /* dashed rule, echoing the airmail route */
-  background: linear-gradient(to right, rgba(252, 248, 247, 0.55) 50%, transparent 50%) top left / 14px 1px repeat-x;
-  max-width: 34rem;
-}
+.hero-facts { margin: 0 0 2.25rem; }
 .hero-facts span { display: block; }
-.fact-date,
+.fact-date {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4.2vw, 2.3rem); line-height: 1.2;
+}
 .fact-time {
   font-family: var(--display); font-style: italic;
-  font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2;
-  color: var(--paper);
+  font-size: clamp(1.35rem, 3.4vw, 1.8rem); line-height: 1.3;
+  color: var(--cream);
+  margin: 0.15rem 0 1rem;
 }
-.fact-time { margin-bottom: 0.7rem; }
+.fact-venue {
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+}
 .fact-venue small {
-  font-family: var(--body); font-weight: 600;
-  font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--blue-soft);
+  display: block; font-size: 0.75rem; font-weight: 500;
+  color: var(--muted); margin-top: 0.3rem;
 }
-.fact-venue { font-family: var(--display); font-size: 1.35rem; line-height: 1.3; margin-top: 0.35rem; }
-.fact-venue small { display: block; font-size: 0.75rem; color: rgba(252, 248, 247, 0.7); margin-top: 0.2rem; }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
-.hero-actions .btn { font-size: 1.3rem; letter-spacing: 0.14em; padding: 0.8em 2.8em; }
-.hero .btn-ghost { color: var(--paper); border-color: rgba(252, 248, 247, 0.6); }
-.hero .btn-ghost:hover { background: var(--paper); color: var(--night); border-color: var(--paper); }
-.hero .btn:not(.btn-ghost):hover { background: var(--paper); color: var(--night); border-color: var(--paper); }
+.hero-actions { margin: 0; }
+.hero-actions .btn { font-size: 1.1rem; letter-spacing: 0.16em; padding: 0.8em 2.8em; }
 
 /* ---------- Sections ---------- */
 
-.section { padding: 1.75rem 0; }
-/* Extra room between the hero and the first section */
-.hero + .section { padding-top: 4.5rem; }
-.section.tinted { background: var(--paper-2); }
-.section.band { background: var(--paper-2); }
-/* Section heading with a rule underneath */
-.section-title {
-  font-size: clamp(1.65rem, 3.6vw, 2.2rem);
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.5rem;
-}
-
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-
-.lede { font-size: 1.2rem; }
+.section { padding: 2.25rem 0; }
+.hero + .section { padding-top: 2.5rem; }
 .section.flush-top { padding-top: 0; }
 
-.note { font-style: italic; color: var(--muted); }
+/* Section heading with a sunset-colored rule underneath */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, var(--peach), var(--pink) 30%, var(--violet) 60%, rgba(111, 125, 255, 0)) bottom left / 100% 1px no-repeat;
+}
+
+.note { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--muted); }
 
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .links a { font-weight: 600; }
-.links a::after { content: " \2192"; }
+.links a::after { content: " \2192"; color: var(--peach); }
 
-/* ---------- About the class: small sub-sections (professor, last year) ---------- */
-
-.subhead { font-size: 1.35rem; margin: 0.75rem 0 0.6rem; }
-
+.subhead { font-size: 1.45rem; margin: 0.75rem 0 0.6rem; }
 
 /* ---------- Speakers ---------- */
 
@@ -284,48 +334,42 @@ p { margin: 0 0 1em; }
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem;
 }
 .speaker .avatar { width: 100%; margin-bottom: 1rem; }
-.speaker h3 { font-size: 1.35rem; margin-bottom: 0.3rem; }
-.speaker .role { font-size: 0.92rem; line-height: 1.5; color: var(--muted); margin: 0; }
+.speaker h3 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+.speaker .role { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin: 0; }
 .speaker .bio { font-size: 0.92rem; margin: 0.75rem 0 0; }
 
 /* ---------- Program ---------- */
 
-.schedule { list-style: none; padding: 0; margin: 2rem 0 3rem; }
+.schedule { list-style: none; padding: 0; margin: 2rem 0 1rem; }
 .slot {
   display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline;
   padding: 0.9rem 0;
-  border-top: 1px solid var(--rule-light);
+  border-top: 1px solid var(--rule);
 }
-.slot:last-child { border-bottom: 1px solid var(--rule-light); }
-.slot .time { color: var(--blue); }
+.slot:last-child { border-bottom: 1px solid var(--rule); }
+.slot .time {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--peach);
+}
 .slot .what { font-family: var(--display); font-size: 1.35rem; line-height: 1.3; }
 
-/* ---------- Venue band ---------- */
+/* ---------- Venue ---------- */
 
-.address { font-size: 1.3rem; line-height: 1.5; }
+.address { font-size: 1.2rem; line-height: 1.55; }
+.address strong { font-family: var(--display); font-weight: 500; font-size: 1.45rem; }
 
 /* ---------- Footer ---------- */
 
-.site-footer { background: var(--night); color: var(--paper); padding: 2.5rem 0 1.75rem; font-size: 0.95rem; border-top: 1px solid rgba(169, 205, 243, 0.2); }
-.site-footer a { color: var(--paper); text-decoration-color: var(--blue-soft); }
-.site-footer a:hover { color: var(--blue-soft); }
+.site-footer { margin-top: 3rem; padding: 2.5rem 0 1.75rem; font-size: 0.95rem; border-top: 1px solid var(--rule); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
 .footer-inner p { margin: 0; }
 .footer-contact p + p { margin-top: 0.3rem; }
-.copyright { font-size: 0.85rem; color: rgba(252, 248, 247, 0.6); }
+.site-footer a { text-decoration-color: var(--cream); }
+.copyright { font-size: 0.85rem; color: rgba(247, 245, 251, 0.75); }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-  .split { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero { padding: 3.5rem 0 4rem; min-height: 0; }
-  .hero-art {
-    -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.25));
-    mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.25));
-  }
-  .hero { --map-w: 60rem; --ny-x: 80%; --ny-y: 2.25rem; }
-  .hero-map { opacity: 0.6; }
-  .route-label { display: none; }
   .speakers { grid-template-columns: 1fr 1fr; }
 }
 
@@ -344,8 +388,10 @@ p { margin: 0 0 1em; }
 }
 
 @media (max-width: 560px) {
-  .section { padding: 1.5rem 0; }
-  .hero + .section { padding-top: 3rem; }
-  .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+  .hero { padding-bottom: 3.5rem; }
+  /* keep the orbit and its ember inside a phone screen */
+  .orb-orbit { width: 150%; left: -25%; }
+  .section { padding: 1.75rem 0; }
+  .hero-actions .btn { display: block; text-align: center; }
   .slot { grid-template-columns: 1fr; gap: 0.25rem; }
-    }
+}

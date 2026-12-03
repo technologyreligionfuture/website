@@ -8,11 +8,11 @@
   <meta property="og:title" content="Dear 2050 | A conference on technology, religion, and the future">
   <meta property="og:description" content="An evening conference on technology, religion, and the future. Dec 9, 2026 · Tibet House US, New York.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0a1a44">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23fcf8f7' stroke='%230f245a' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='32' text-anchor='middle' fill='%230f245a'%3ED%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#06070f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe0b0'/%3E%3Cstop offset='.5' stop-color='%23ff9a8b'/%3E%3Cstop offset='1' stop-color='%23a58cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='%2306070f'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%2305060c' stroke='url(%23g)' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' text-anchor='middle' fill='%23f7f5fb'%3ED%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
      ============================================================ -->
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top">Dear 2050</a>
+    <a class="wordmark" href="#top"><em>Dear</em> 2050</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#speakers">Speakers</a>
       <a href="#program">Program</a>
@@ -41,41 +41,36 @@
      HERO — title, date, time, venue up front
      ============================================================ -->
 <section class="hero" id="top">
-  <!-- Background art: dotted world map (generated from Natural Earth
-       data, see assets/img/world-dots.svg), positioned so New York sits
-       at --ny-x / --ny-y (see style.css) -->
-  <div class="hero-art" aria-hidden="true">
-  <img class="hero-map" src="assets/img/world-dots.svg" alt="">
-  <!-- On mouse devices the script at the end swaps the image for a canvas
-       of the same dots that move apart around the cursor -->
-  </div>
-
-  <!-- Airmail route leaving New York; drawn in px from the New York point -->
-  <svg class="hero-route" aria-hidden="true">
-    <path class="route-a" d="M 0,0 C 100,-130 300,-260 760,-420" />
-    <path class="route-b" d="M 0,0 C 100,-130 300,-260 760,-420" />
-    <circle class="pin-pulse" r="5" />
-    <circle class="pin" r="5" />
-    <text class="route-label" x="-10" y="28" text-anchor="end">NEW YORK</text>
-    <text class="route-label route-coords" x="-10" y="44" text-anchor="end">40.7° N · 74.0° W</text>
-  </svg>
-
-
   <div class="wrap hero-inner">
-    <div class="hero-text">
-      <h1 class="hero-title"><em>Dear</em> 2050</h1>
-      <p class="hero-sub">A conference on technology, religion, and the future</p>
 
-      <p class="hero-facts">
-        <span class="fact-date">Wednesday, December 9, 2026</span>
-        <span class="fact-time">6:30&ndash;8:30 pm</span>
-        <span class="fact-venue">Tibet House US <small>22 W 15th St, New York</small></span>
-      </p>
-
-      <p class="hero-actions">
-        <a class="btn btn-large" href="https://luma.com/3d6lbldg" target="_blank" rel="noopener">RSVP</a>
-      </p>
+    <!-- Glowing ring with the title inside. The empty elements are the
+         decorative layers (haze, orbit line, glow, rainbow fringe, dark
+         disc), all drawn in CSS: see "Hero" in style.css -->
+    <div class="orb">
+      <span class="orb-haze" aria-hidden="true"></span>
+      <svg class="orb-orbit" viewBox="0 0 1000 420" aria-hidden="true">
+        <ellipse cx="500" cy="210" rx="496" ry="206" />
+        <circle class="ember-glow" cx="815" cy="369" r="16" />
+        <circle class="ember" cx="815" cy="369" r="6" />
+      </svg>
+      <span class="orb-ring" aria-hidden="true"></span>
+      <span class="orb-prism" aria-hidden="true"></span>
+      <span class="orb-disc" aria-hidden="true"></span>
+      <div class="orb-text">
+        <h1 class="hero-title"><em>Dear</em> 2050</h1>
+        <p class="hero-sub">technology, religion,<br><em>&amp; future</em></p>
+      </div>
     </div>
+
+    <p class="hero-facts">
+      <span class="fact-date">Wednesday, December 9, 2026</span>
+      <span class="fact-time">6:30&ndash;8:30 pm</span>
+      <span class="fact-venue">Tibet House US <small>22 W 15th St, New York</small></span>
+    </p>
+
+    <p class="hero-actions">
+      <a class="btn" href="https://luma.com/3d6lbldg" target="_blank" rel="noopener">RSVP</a>
+    </p>
 
   </div>
 </section>
@@ -217,93 +212,6 @@
   </div>
 </footer>
 
-<script src="assets/js/world-dots.js"></script>
-<script>
-  // Hero: the map's dots part around the cursor and light up, then drift back.
-  // Mouse/trackpad only; skipped for reduced motion. Without it, the plain image shows.
-  (function () {
-    var hero = document.querySelector('.hero');
-    var img = hero && hero.querySelector('.hero-map');
-    var data = window.WORLD_DOTS;
-    if (!img || !data || !window.matchMedia('(hover: hover)').matches ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var RADIUS = 110;      // px around the cursor that dots move away from
-    var PUSH = 26;         // px, how far the nearest dots get pushed
-    var EASE = 0.18;       // 0-1, how quickly dots follow / return
-    var BASE = '#5b9ee8';  // same blue as the SVG
-    var LIT = '#d7e8fb';   // dots that have been pushed
-
-    // Unpack the bitmask into home positions (grid units)
-    var raw = atob(data.bits), cols = data.cols, rows = data.rows, gx = [], gy = [];
-    for (var i = 0; i < cols * rows; i++) {
-      if (raw.charCodeAt(i >> 3) & (128 >> (i & 7))) { gx.push(i % cols); gy.push((i / cols) | 0); }
-    }
-    var n = gx.length, hx = new Float32Array(n), hy = new Float32Array(n),
-        ox = new Float32Array(n), oy = new Float32Array(n);
-
-    var canvas = document.createElement('canvas');
-    canvas.className = 'hero-dots';
-    img.after(canvas);
-    var ctx = canvas.getContext('2d'), w = 0, h = 0, dotR = 1, mouse = null, running = false;
-
-    function layout() {
-      // Match the image box exactly; the SVG viewBox is (cols + 1) x (rows + 1) units
-      w = img.offsetWidth; h = w * (rows + 1) / (cols + 1);
-      var dpr = window.devicePixelRatio || 1, u = w / (cols + 1);
-      canvas.style.left = img.offsetLeft + 'px';
-      canvas.style.top = img.offsetTop + 'px';
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      canvas.style.opacity = getComputedStyle(img).opacity;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      for (var k = 0; k < n; k++) { hx[k] = (gx[k] + 1) * u; hy[k] = (gy[k] + 1) * u; }
-      dotR = 0.31 * u;
-      img.style.visibility = 'hidden';
-      frame();
-    }
-
-    function frame() {
-      var moving = false, R2 = RADIUS * RADIUS, lit = [];
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = BASE;
-      ctx.beginPath();
-      for (var k = 0; k < n; k++) {
-        var tx = 0, ty = 0;
-        if (mouse) {
-          var dx = hx[k] - mouse.x, dy = hy[k] - mouse.y, d2 = dx * dx + dy * dy;
-          if (d2 < R2 && d2 > 0.01) {
-            var d = Math.sqrt(d2), f = 1 - d / RADIUS;
-            tx = dx / d * f * f * PUSH; ty = dy / d * f * f * PUSH;
-          }
-        }
-        ox[k] += (tx - ox[k]) * EASE; oy[k] += (ty - oy[k]) * EASE;
-        if (Math.abs(tx - ox[k]) > 0.05 || Math.abs(ty - oy[k]) > 0.05) moving = true;
-        var x = hx[k] + ox[k], y = hy[k] + oy[k];
-        if (ox[k] * ox[k] + oy[k] * oy[k] > 1) { lit.push(x, y); continue; }
-        ctx.moveTo(x + dotR, y); ctx.arc(x, y, dotR, 0, 6.2832);
-      }
-      ctx.fill();
-      ctx.fillStyle = LIT;
-      ctx.beginPath();
-      for (var j = 0; j < lit.length; j += 2) { ctx.moveTo(lit[j] + dotR, lit[j + 1]); ctx.arc(lit[j], lit[j + 1], dotR, 0, 6.2832); }
-      ctx.fill();
-      if (moving) requestAnimationFrame(frame); else running = false;
-    }
-
-    function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-
-    hero.addEventListener('pointermove', function (e) {
-      var r = canvas.getBoundingClientRect();
-      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-      kick();
-    });
-    hero.addEventListener('pointerleave', function () { mouse = null; kick(); });
-    window.addEventListener('resize', layout);
-    layout();
-  })();
-</script>
 
 </body>
 </html>

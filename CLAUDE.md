@@ -11,7 +11,7 @@ Website for "Dear 2050", a one-evening conference organized by students in Prof.
 - Domain: NOT decided yet. We don't have access to last year's domain provider. Develop and preview locally for now. Do not create a `CNAME` file until told the domain.
   - Likely plan later: a subdomain of `technologyreligionfuture.xyz` (e.g. `2026.technologyreligionfuture.xyz`). The root domain and `www` are last year's Substack and must not be changed.
 - Plain HTML/CSS, minimal JS. No AI-generated images. Any decorative art should be drawn in code (CSS/SVG/canvas).
-  - The home hero's dotted world map (`assets/img/world-dots.svg`) is generated from public-domain Natural Earth land data by `tools/make-world-dots.py`. It's a one-off generator, not a build step; the site just uses the committed SVG.
+  - The hero art (glowing ring, orbit line, grain) is drawn entirely in CSS/SVG: see "Hero" in `assets/css/style.css`. No scripts on the page. The old dotted world map (`assets/img/world-dots.svg`, `assets/js/world-dots.js`, `tools/make-world-dots.py`) is no longer used by the site.
 
 Suggested structure:
 ```
@@ -90,7 +90,7 @@ All copy may be drawn from relevant places on last year's Substack (https://www.
 
 ## Visual direction
 
-No logo yet. Generally follow the color scheme and aesthetic of the printed flyer (`assets/img/flyer.png`): sample its colors for the palette, and keep its letter / correspondence theme ("Dear 2050") and TECHNOLOGY / RELIGION / FUTURE three-part header. Elements from last year's Substack (header image style, layout ideas) may also be used. Keep it readable on phones, since most visitors arrive from the Instagram or the flyer.
+No logo yet. Redesigned Dec 2026 after last year's artwork (dark sky, glowing ring, serif lettering), which the organizers prefer to the printed flyers: near-black blue background, sunset (peach / pink) and faintly rainbow fades, white text with cream-yellow and peach accents, Playfair Display headings and DM Sans body. Colors are variables at the top of `assets/css/style.css`. No animations or mouse effects. Keep it readable on phones, since most visitors arrive from the Instagram or the flyer.
 
 ## Rules
 
