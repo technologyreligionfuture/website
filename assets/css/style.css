@@ -23,8 +23,8 @@
   --rule: rgba(247, 245, 251, 0.16);
 
   /* Film grain strength (0 = off) */
-  --grain-specks: 0.16;
-  --grain-stipple: 0.8;
+  --grain-specks: 0.09;
+  --grain-stipple: 0.45;
 
   --display: "Fraunces", "Didot", "Bodoni MT", Georgia, serif;
   --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -122,14 +122,14 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.04em;
   text-decoration: none;
   color: #14101f;
-  /* cream, with its own film grain (dark specks) so it matches the page */
-  background-color: var(--cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22  0 0 0 0 0.15  0 0 0 0 0.1  -2.2 0 0 0 1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* soft sunset fade: peach, pink, lavender (pale, so the dark text stays readable) */
+  background: linear-gradient(100deg, #ffe3cf, #f9c6de 40%, #d3c8ff 75%, #c3bbff) 0% 50% / 160% 100%;
+  transition: background-position 0.3s;
+  position: relative; z-index: 6;   /* sits above the page grain layers, so the button stays clean */
   border-radius: 999px;
   padding: 0.6em 1.3em;
-  transition: background-color 0.15s;
 }
-.btn:hover { color: #14101f; background-color: #fff; }
+.btn:hover { color: #14101f; background-position: 100% 50%; }   /* the fade slides a little toward lavender; color stops the text turning peach like other links */
 .btn-small { font-size: 0.9rem; padding: 0.45em 1.15em; }
 
 /* ---------- Header ---------- */
@@ -177,10 +177,12 @@ p { margin: 0 0 1em; }
 
 /* ---------- Hero ----------
    Title, subtitle, then date / time / address beside the RSVP button, centered
-   on the plain dark, grainy background. */
+   over a uniform grid of faint dots on the dark, grainy background. */
 
 .hero {
   --header-h: 4.75rem;   /* height of the header bar above */
+  --dot: rgba(160, 166, 235, 0.2);   /* the grid dots */
+  --dot-pitch: 14px;     /* distance between dots */
   position: relative;
   text-align: center;
   min-height: min(52rem, calc(100vh - var(--header-h)));
@@ -188,7 +190,34 @@ p { margin: 0 0 1em; }
   align-items: center;
   padding: 3rem 0 5.5rem;
 }
-.hero-inner { position: relative; width: 100%; }
+.hero::before {
+  /* uniform grid of faint dots behind the title; to change it, edit --dot
+     (color / strength) and --dot-pitch (spacing) on .hero */
+  content: "";
+  position: absolute; z-index: -1;
+  left: 0; right: 0; bottom: 0;
+  top: calc(-1 * var(--header-h));   /* runs up behind the header */
+  pointer-events: none;
+  background: radial-gradient(circle, var(--dot) 1.5px, transparent 2px) 50% 0 / var(--dot-pitch) var(--dot-pitch);
+  /* fade the grid out at the bottom of the hero */
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.hero-inner { width: 100%; }
+.hero-inner::before {
+  /* brighter dots in vertical lines hanging from the top of the page, on the
+     same grid as the faint dots: short above the title, longer toward the
+     sides, peach on the left through pink to lavender on the right. The picture is
+     assets/img/hero-accents.svg, made by tools/make-hero-accents.py. */
+  content: "";
+  position: absolute; z-index: -3;
+  left: 0; right: 0; bottom: 0;
+  top: calc(-1 * var(--header-h));
+  pointer-events: none;
+  background: url("../img/hero-accents.svg") 50% 0 / 2800px 980px no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
 
 .hero-title {
   font-size: clamp(4.5rem, 13vw, 11.9rem);
@@ -198,6 +227,17 @@ p { margin: 0 0 1em; }
   margin: 0;
 }
 .hero-title em { font-style: italic; }
+/* A patch of the background color behind the title, soft at the edges. It
+   sits above the brighter dots and below the faint grid, so the brighter
+   dots never show behind "Dear 2050". */
+.hero-title { position: relative; width: fit-content; margin-inline: auto; }
+.hero-title::before {
+  content: "";
+  position: absolute; z-index: -2;
+  inset: -0.1em -0.15em;
+  background: var(--night);
+  box-shadow: 0 0 1.25rem 1.25rem var(--night);
+}
 
 .hero-sub {
   font-family: var(--display);
@@ -219,7 +259,7 @@ p { margin: 0 0 1em; }
 /* date, time and address: one font, one size */
 .fact-date,
 .fact-time,
-.fact-venue { font-family: var(--display); font-size: 1.4rem; line-height: 1.35; }
+.fact-venue { font-family: var(--body); font-size: 1.4rem; line-height: 1.4; }
 
 .hero-actions { margin: 0; }
 .hero-actions .btn { font-size: 1.05rem; letter-spacing: 0.16em; padding: 1em 3em; }
@@ -308,18 +348,18 @@ p { margin: 0 0 1em; }
 }
 
 @media (max-width: 720px) {
-  .header-inner { flex-wrap: wrap; gap: 0 1rem; }
+  /* On phones the header is just the menu: the "Dear 2050" wordmark and the
+     RSVP button are hidden (both are in the hero right below). */
+  .wordmark, .header-inner .btn-small { display: none; }
+  .header-inner { min-height: 3.25rem; padding-top: 0; }
   .site-nav {
-    order: 3; width: 100%; margin: 0;
-    overflow-x: auto; padding: 0 0 0.6rem;
-    gap: 1.4rem;
-    scrollbar-width: none;
+    width: 100%; margin: 0;
+    justify-content: space-between;
+    gap: 1rem;
   }
-  .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { white-space: nowrap; }
-  .header-inner .btn-small { margin-left: auto; }
-  html { scroll-padding-top: 7.75rem; }
-  .hero { --header-h: 6.95rem; }
+  html { scroll-padding-top: 4.5rem; }
+  .hero { --header-h: 3.3rem; }
 }
 
 @media (max-width: 560px) {

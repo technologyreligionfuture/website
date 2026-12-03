@@ -16,6 +16,7 @@ assets/*
 !assets/img/
 assets/img/*
 !assets/img/speakers/
+!assets/img/hero-accents.svg
 
 # Screenshots and design source files, anywhere
 Screenshot*.png
