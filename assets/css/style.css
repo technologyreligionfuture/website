@@ -1,15 +1,13 @@
 /* ==========================================================
    Dear 2050 — stylesheet
-   Night-sky look: near-black blue background, a dot-grid world map behind
-   the title, soft color fades, film grain, white text. All art is drawn in CSS/SVG.
+   Night-sky look: near-black blue background, soft color fades further
+   down the page, heavy film grain, white text. All art is drawn in CSS/SVG.
    To retune the colors, change the variables in :root.
    ========================================================== */
 
 :root {
   /* Background */
   --night: #06070f;        /* page background, near black */
-  --night-2: #0c0e1f;      /* slightly lifted panels */
-  --disc: #05060c;         /* dark center of the hero ring */
 
   /* Text */
   --text: #f7f5fb;         /* main text, soft white */
@@ -21,14 +19,12 @@
   --coral: #ff9a8b;
   --pink: #f48bb8;
   --violet: #a58cff;
-  --blue: #6f7dff;
-  --periwinkle: #8f97e0;
 
   --rule: rgba(247, 245, 251, 0.16);
 
   /* Film grain strength (0 = off) */
-  --grain-specks: 0.1;
-  --grain-stipple: 0.85;
+  --grain-specks: 0.16;
+  --grain-stipple: 0.8;
 
   --display: "Fraunces", "Didot", "Bodoni MT", Georgia, serif;
   --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -44,7 +40,7 @@
 html {
   position: relative;   /* so the grain layer (html::after) spans the whole page */
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.75rem;
   background: var(--night);
   color-scheme: dark;
 }
@@ -65,8 +61,7 @@ body {
 main { flex: 1; position: relative; }
 
 /* Page background: near-black, with big, very soft fades of color down the
-   sides further along the page and a dusk fade at the very bottom. (The top
-   of the page is the hero's dot grid: see "Hero".) */
+   sides further along the page and a dusk fade at the very bottom. */
 body::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
@@ -127,13 +122,15 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.04em;
   text-decoration: none;
   color: #14101f;
-  background: var(--cream);
+  /* cream, with its own film grain (dark specks) so it matches the page */
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22  0 0 0 0 0.15  0 0 0 0 0.1  -2.2 0 0 0 1.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   border-radius: 999px;
   padding: 0.6em 1.3em;
-  transition: background 0.15s;
+  transition: background-color 0.15s;
 }
-.btn:hover { color: #14101f; background: #fff; }
-.btn-small { font-size: 0.8rem; padding: 0.45em 1.15em; }
+.btn:hover { color: #14101f; background-color: #fff; }
+.btn-small { font-size: 0.9rem; padding: 0.45em 1.15em; }
 
 /* ---------- Header ---------- */
 
@@ -144,10 +141,10 @@ p { margin: 0 0 1em; }
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
 }
-.header-inner { display: flex; align-items: center; gap: 2rem; min-height: 4rem; }
+.header-inner { display: flex; align-items: center; gap: 2rem; min-height: 4rem; padding-top: 0.75rem; }   /* padding-top: extra room above the menu */
 
-/* At the very top of the page the header bar is clear, so the hero's dot grid
-   shows through it; it turns into the dark bar as you start scrolling.
+/* At the very top of the page the header bar is clear, so the top of the page
+   is one clean dark field; it turns into the dark bar as you start scrolling.
    (Browsers without scroll-driven animations just show the dark bar.) */
 @supports (animation-timeline: scroll()) {
   .site-header {
@@ -163,18 +160,16 @@ p { margin: 0 0 1em; }
 
 .wordmark {
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   color: var(--text);
   text-decoration: none;
 }
 .wordmark em { font-style: italic; }
 .wordmark:hover { color: var(--peach); }
-/* keeps the header text readable over the hero's dot grid */
-.wordmark, .site-nav a { text-shadow: 0 0 0.75rem rgba(6, 7, 15, 0.7); }
 
 .site-nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .site-nav a {
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
   text-decoration: none; color: var(--text);
   padding: 0.3rem 0;
 }
@@ -182,35 +177,16 @@ p { margin: 0 0 1em; }
 
 /* ---------- Hero ----------
    Title, subtitle, then date / time / address beside the RSVP button, centered
-   over a dot grid: a uniform, sparse grid of faint dots covering the whole
-   hero, with the dots that fall on land drawn brighter, so a world map shows
-   through. The map is assets/img/world-dots-sparse.svg (made by
-   tools/make-world-dots-sparse.py); the faint grid is drawn here in CSS on the
-   same 12px pitch so the two line up. */
+   on the plain dark, grainy background. */
 
 .hero {
-  --header-h: 4rem;      /* height of the header bar above */
-  --dot: rgba(160, 166, 235, 0.2);   /* the faint grid dots (continent dots: COLOR and OPACITY in the generator) */
-  --map-shift: 0px;      /* slides the map sideways; keep it a multiple of 12px */
+  --header-h: 4.75rem;   /* height of the header bar above */
   position: relative;
   text-align: center;
   min-height: min(52rem, calc(100vh - var(--header-h)));
   display: flex;
   align-items: center;
   padding: 3rem 0 5.5rem;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  top: calc(-1 * var(--header-h));   /* runs up behind the header */
-  pointer-events: none;
-  background:
-    url("../img/world-dots-sparse.svg") calc(50% + var(--map-shift)) 108px / 1440px 564px no-repeat,
-    radial-gradient(circle, var(--dot) 1.5px, transparent 2px) calc(50% + 6px) 0 / 12px 12px;
-  /* fade the grid out at the bottom of the hero */
-  -webkit-mask-image: linear-gradient(#000 70%, transparent);
-  mask-image: linear-gradient(#000 70%, transparent);
 }
 .hero-inner { position: relative; width: 100%; }
 
@@ -261,8 +237,6 @@ p { margin: 0 0 1em; }
   margin-bottom: 1.5rem;
   background: linear-gradient(90deg, var(--peach), var(--pink) 30%, var(--violet) 60%, rgba(111, 125, 255, 0)) bottom left / 100% 1px no-repeat;
 }
-
-.note { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--muted); }
 
 /* Questions list in "About the conference" */
 .questions { margin: 1.25em 0; padding-left: 1.25em; }
@@ -315,7 +289,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 
-.site-footer { margin-top: 3rem; padding: 2.5rem 0 1.75rem; font-size: 0.95rem; border-top: 1px solid var(--rule); }
+.site-footer { margin-top: 3rem; padding: 2.5rem 0 1.75rem; font-size: 0.95rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
 .footer-inner p { margin: 0; }
 .footer-contact p + p { margin-top: 0.3rem; }
@@ -339,9 +313,8 @@ p { margin: 0 0 1em; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { white-space: nowrap; }
   .header-inner .btn-small { margin-left: auto; }
-  html { scroll-padding-top: 7rem; }
-  /* on phones, slide the map so North America and the Atlantic are in view */
-  .hero { --header-h: 6.2rem; --map-shift: 300px; }
+  html { scroll-padding-top: 7.75rem; }
+  .hero { --header-h: 6.95rem; }
 }
 
 @media (max-width: 560px) {

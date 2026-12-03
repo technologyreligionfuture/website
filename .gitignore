@@ -1,0 +1,59 @@
+# ------------------------------------------------------------
+# This repo is public. Anything listed here stays on your
+# computer and is never uploaded.
+# To publish one ignored file anyway:  git add -f path/to/file
+# ------------------------------------------------------------
+
+# Everything in assets/ stays on your computer EXCEPT what the live site
+# loads: the stylesheet and (once added) speaker headshots.
+# That keeps out the dotted world maps (assets/img/world-dots*.svg), their
+# land data (assets/js/) and any flyers, screenshots or PDFs in assets/img.
+# If the site ever needs another file from assets/, add a line like
+#   !assets/img/FILE.png
+# below, or it will show up on your computer but be missing from the live site.
+assets/*
+!assets/css/
+!assets/img/
+assets/img/*
+!assets/img/speakers/
+
+# Screenshots and design source files, anywhere
+Screenshot*.png
+Screen Recording*.mov
+*.psd
+*.ai
+*.sketch
+*.fig
+*.indd
+
+# Internal planning docs and notes
+CLAUDE.md
+notes/
+drafts/
+internal/
+*.docx
+*.pptx
+*.xlsx
+*.key
+*.pages
+
+# Secrets
+.env
+.env.*
+*.pem
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json
+
+# Not used by this site, but in case someone runs a tool here
+node_modules/
+__pycache__/
+*.pyc
