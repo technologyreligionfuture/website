@@ -282,6 +282,10 @@ p { margin: 0 0 1em; }
 .questions { margin: 1.25em 0; padding-left: 1.25em; }
 .questions li { margin: 0 0 0.4em; }
 
+/* Donate section's button */
+.donate-action { margin: 1.5rem 0 0; }
+.donate-action .btn { font-size: 1rem; letter-spacing: 0.12em; padding: 0.8em 2.4em; }
+
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .links a { font-weight: 600; }
 .links a::after { content: " \2192"; color: var(--peach); }
@@ -350,9 +354,9 @@ p { margin: 0 0 1em; }
   .site-nav {
     width: 100%; margin: 0;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.5rem;
   }
-  .site-nav a { white-space: nowrap; }
+  .site-nav a { white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.08em; }   /* smaller, so five links fit on one row */
   html { scroll-padding-top: 4.5rem; }
   .hero { --header-h: 3.3rem; }
 }
