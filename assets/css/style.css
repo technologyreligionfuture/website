@@ -264,11 +264,6 @@ p { margin: 0 0 1em; }
 .hero-actions { margin: 0; }
 .hero-actions .btn { font-size: 1.05rem; letter-spacing: 0.16em; padding: 1em 3em; }
 
-/* TEMPORARY website feedback link under the RSVP button (remove with its <p> in index.html) */
-.temp-link { margin: 2rem 0 0; font-size: clamp(1.4rem, 3.2vw, 2rem); font-weight: 600; }
-.temp-link a { color: #7db4ff; text-decoration: underline; text-decoration-color: #7db4ff; }
-.temp-link a:hover { color: #b3d3ff; }
-
 /* ---------- Sections ---------- */
 
 .section { padding: 2.25rem 0; }
