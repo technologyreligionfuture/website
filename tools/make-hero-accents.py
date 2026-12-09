@@ -30,9 +30,9 @@ RADIUS = 1.5        # px; same as the faint dots
 COLS, ROWS = 200, 70          # 2800 x 980 px: wide enough for big screens
 STEP = 2            # a line on every 2nd column...
 KEEP = 0.8          # ...but only this share of them, so the rhythm has gaps
-SHORT = 9           # length (in dots) of the lines in the middle, above the title
-LONG = 52           # length of the lines out at the sides
-INNER, OUTER = 24, 58   # columns from the center where lines start / finish growing
+SHORT = 13          # length (in dots) of the lines in the middle, above the title
+LONG = 70           # length of the lines out at the sides (70 = the full height)
+INNER, OUTER = 22, 40   # columns from the center where lines start / finish growing
 JITTER = 0.3        # how uneven the lengths are (0 = a perfectly smooth arch)
 MIN_RUN = 5         # shortest unbroken stretch of dots; a line is never shorter
 WHITE = 0.25        # share of lines that are white instead of colored

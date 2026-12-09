@@ -16,6 +16,7 @@ assets/*
 !assets/img/
 assets/img/*
 !assets/img/speakers/
+!assets/img/sponsors/
 !assets/img/hero-accents.svg
 !assets/img/hero-flow.svg
 

@@ -28,7 +28,7 @@
     <a class="wordmark" href="#top"><em>Dear</em> 2050</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#speakers">Speakers</a>
-      <a href="#program">Program</a>
+      <a href="#schedule" class="nav-marked">Schedule</a>   <!-- nav-marked draws the little pen strokes around the word -->
       <a href="#venue">Venue</a>
       <a href="#about">About</a>
       <a href="#donate">Donate</a>
@@ -83,15 +83,18 @@
 
 <!-- ============================================================
      SPEAKERS
-     Grouped by panel, in the organizers' order. Each speaker is a row that
-     opens to show the bio (a plain <details>, no script). The bios
-     are the speakers' own text; the link to their website or profile
-     is the last line of the bio.
+     Grouped by panel, in the organizers' order. Each speaker is a card
+     (photo, name, role) and the three in a panel sit side by side; on
+     phones they stack as rows. Clicking a card opens the bio across the
+     full width underneath (a plain <details>, no script). name="bio" on
+     every <details> makes opening one close the others.
+     The bios are the speakers' own text; the link to their website or
+     profile is the last line of the bio.
      To add a speaker: copy one <li class="speaker"> block into the
      right panel's list and give it a unique id.
-     When headshots arrive, put them in assets/img/speakers/ and add
-       <img class="avatar" src="assets/img/speakers/FILE.jpg" alt="Photo of NAME">
-     as the first line inside each <summary>.
+     Photos are cut-outs with a white outline and a see-through background,
+     all 600 x 660 px .webp files in assets/img/speakers/, with the person
+     standing on the bottom edge.
      ============================================================ -->
 <section class="section" id="speakers">
   <div class="wrap medium">
@@ -104,8 +107,9 @@
 
       <!-- SPEAKER: Bogna Konior -->
       <li class="speaker" id="bogna-konior">
-        <details>
+        <details name="bio">
           <summary>
+            <img class="avatar" src="assets/img/speakers/bogna-konior.webp" alt="Photo of Bogna Konior" width="600" height="660">
             <span class="speaker-head">
               <h4>Bogna Konior</h4>
               <span class="role">Assistant Professor of Media Theory, NYU Shanghai; author, <em>The Dark Forest Theory of the Internet</em></span>
@@ -120,8 +124,9 @@
 
       <!-- SPEAKER: Elizabeth Vish -->
       <li class="speaker" id="elizabeth-vish">
-        <details>
+        <details name="bio">
           <summary>
+            <img class="avatar" src="assets/img/speakers/elizabeth-vish.webp" alt="Photo of Elizabeth Vish" width="600" height="660">
             <span class="speaker-head">
               <h4>Elizabeth Vish</h4>
               <span class="role">Senior Director for International Cyber Engagement, Institute for Security and Technology</span>
@@ -136,8 +141,9 @@
 
       <!-- SPEAKER: Tim McHenry -->
       <li class="speaker" id="tim-mchenry">
-        <details>
+        <details name="bio">
           <summary>
+            <img class="avatar" src="assets/img/speakers/tim-mchenry.webp" alt="Photo of Tim McHenry" width="600" height="660">
             <span class="speaker-head">
               <h4>Tim McHenry</h4>
               <span class="role">Curator, Dalai Lama Centre for Tibetan and Indian Ancient Wisdom</span>
@@ -161,8 +167,9 @@
 
       <!-- SPEAKER: Joe Hollier -->
       <li class="speaker" id="joe-hollier">
-        <details>
+        <details name="bio">
           <summary>
+            <img class="avatar" src="assets/img/speakers/joe-hollier.webp" alt="Photo of Joe Hollier" width="600" height="660">
             <span class="speaker-head">
               <h4>Joe Hollier</h4>
               <span class="role">Artist and co-founder, Light Phone</span>
@@ -177,8 +184,9 @@
 
       <!-- SPEAKER: Todd Davies -->
       <li class="speaker" id="todd-davies">
-        <details>
+        <details name="bio">
           <summary>
+            <img class="avatar" src="assets/img/speakers/todd-davies.webp" alt="Photo of Todd Davies" width="600" height="660">
             <span class="speaker-head">
               <h4>Todd Davies</h4>
               <span class="role">Associate Director and Lecturer, Symbolic Systems Program, Stanford University</span>
@@ -193,8 +201,9 @@
 
       <!-- SPEAKER: Tjaša Ferme -->
       <li class="speaker" id="tjasa-ferme">
-        <details>
+        <details name="bio">
           <summary>
+            <img class="avatar" src="assets/img/speakers/tjasa-ferme.webp" alt="Photo of Tja&scaron;a Ferme" width="600" height="660">
             <span class="speaker-head">
               <h4>Tja&scaron;a Ferme</h4>
               <span class="role">Founding Artistic Director, Transforma Theatre</span>
@@ -215,21 +224,24 @@
 </section>
 
 <!-- ============================================================
-     PROGRAM / SCHEDULE
+     SCHEDULE (the empty "program" anchor inside keeps old #program links working)
      From the event brief (Dec 2026).
      The two panel rows link up to that panel's heading in Speakers.
      ============================================================ -->
-<section class="section" id="program">
+<section class="section" id="schedule">
+  <span id="program"></span>
   <div class="wrap medium">
-    <h2 class="section-title">Program</h2>
-    <!-- One <li class="slot"> per item: copy a line to add one -->
+    <h2 class="section-title">Schedule</h2>
+    <!-- One <li class="slot"> per item: copy a line to add one.
+         <span class="who"> is the smaller line of speaker names under a panel;
+         keep it in step with the Speakers section. -->
     <ol class="schedule">
       <li class="slot"><span class="time">6:00 pm</span> <span class="what">Welcome and mingling</span></li>
-      <li class="slot"><span class="time">6:10 pm</span> <span class="what">Introduction by Professor David Kittay</span></li>
-      <li class="slot"><span class="time">6:15 pm</span> <span class="what"><a href="#panel-1">Panel I: Sacred Machines</a></span></li>
+      <li class="slot"><span class="time">6:10 pm</span> <span class="what">Introduction by <a href="#kittay">Professor David Kittay</a></span></li>
+      <li class="slot"><span class="time">6:15 pm</span> <span class="what"><a href="#panel-1">Panel I: Sacred Machines</a> <span class="who">Bogna Konior, Elizabeth Vish, Tim McHenry</span></span></li>
       <li class="slot"><span class="time">6:45 pm</span> <span class="what">Break</span></li>
       <li class="slot"><span class="time">6:55 pm</span> <span class="what">Documentary screening</span></li>
-      <li class="slot"><span class="time">7:10 pm</span> <span class="what"><a href="#panel-2">Panel II: Minds in the Loop</a></span></li>
+      <li class="slot"><span class="time">7:10 pm</span> <span class="what"><a href="#panel-2">Panel II: Minds in the Loop</a> <span class="who">Joe Hollier, Todd Davies, Tja&scaron;a Ferme</span></span></li>
       <li class="slot"><span class="time">7:45 pm</span> <span class="what">Discussion groups</span></li>
       <li class="slot"><span class="time">8:05 pm</span> <span class="what">Q&amp;A with all speakers</span></li>
       <li class="slot"><span class="time">8:20 pm</span> <span class="what">Closing and thanks</span></li>
@@ -281,7 +293,7 @@
      ============================================================ -->
 <section class="section flush-top" id="professor">
   <div class="wrap medium">
-    <h3 class="subhead">Professor David Kittay</h3>
+    <h3 class="subhead" id="kittay">Professor David Kittay</h3>
     <p><a href="https://religion.columbia.edu/content/david-kittay" target="_blank" rel="noopener">Dr. David Komodo Kittay</a> is a renowned scholar in the field, guiding this seminar and mentoring new cohorts each year. He translates exoteric and esoteric Buddhist texts, serves as a Tibet House US Board member, and founded The Harlem Clemente Course for the Humanities at the Drew Hamilton Houses on 143rd St. His vision and expertise anchor our explorations as students shape real-world discourse beyond the classroom.</p>
   </div>
 </section>
@@ -308,12 +320,30 @@
      FOOTER
      ============================================================ -->
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-contact">
-      <p>Email: <a href="mailto:trfconference26@gmail.com">trfconference26@gmail.com</a></p>
-      <p>Instagram: <a href="https://www.instagram.com/dear2050.trf/" target="_blank" rel="noopener">@dear2050.trf</a></p>
+  <div class="wrap medium footer-inner">
+
+    <!-- Logos from the printed brochure, as white cut-outs with transparent
+         backgrounds (assets/img/sponsors/). To add one: copy an <li>. -->
+    <div class="sponsors">
+      <p class="footer-label">With thanks to</p>
+      <ul class="sponsor-logos">
+        <li><img src="assets/img/sponsors/tibet-house-us.png" alt="Tibet House US" width="291" height="213" loading="lazy"></li>
+        <li><img src="assets/img/sponsors/columbia-university.png" alt="Columbia University" width="290" height="203" loading="lazy"></li>
+        <li><img src="assets/img/sponsors/gssc.png" alt="General Studies Student Council (GSSC), Columbia University" width="256" height="218" loading="lazy"></li>
+      </ul>
     </div>
-    <p class="copyright">&copy; 2026 Technology, Religion, Future</p>
+
+    <!-- Contact: a small icon (drawn in SVG) beside each link -->
+    <div class="footer-contact">
+      <p class="footer-label">Contact</p>
+      <p><a href="mailto:trfconference26@gmail.com">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>
+        <span>trfconference26@gmail.com</span></a></p>
+      <p><a href="https://www.instagram.com/dear2050.trf/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg>
+        <span>@dear2050.trf</span></a></p>
+    </div>
+
   </div>
 </footer>
 
