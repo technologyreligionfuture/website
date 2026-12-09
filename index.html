@@ -83,87 +83,153 @@
 
 <!-- ============================================================
      SPEAKERS
-     In alphabetical order by last name. Each name links to the
-     speaker's website or profile page.
-     To add a speaker: copy one <li class="speaker"> block and give it
-     a unique id. Bios are left out for now; to add one, put
-     <p class="bio">…</p> under the role.
+     Grouped by panel, in the organizers' order. Each speaker is a row that
+     opens to show the bio (a plain <details>, no script). The bios
+     are the speakers' own text; the link to their website or profile
+     is the last line of the bio.
+     To add a speaker: copy one <li class="speaker"> block into the
+     right panel's list and give it a unique id.
      When headshots arrive, put them in assets/img/speakers/ and add
        <img class="avatar" src="assets/img/speakers/FILE.jpg" alt="Photo of NAME">
-     as the first line inside each <li class="speaker">.
+     as the first line inside each <summary>.
      ============================================================ -->
 <section class="section" id="speakers">
   <div class="wrap medium">
     <h2 class="section-title">Speakers</h2>
-    <ul class="speakers">
-
-      <!-- SPEAKER: Todd Davies (role from a web search, CONFIRM) -->
-      <li class="speaker" id="todd-davies">
-        <div class="speaker-body">
-          <h3><a href="https://web.stanford.edu/~davies/" target="_blank" rel="noopener">Todd Davies</a></h3>
-          <p class="role">Associate Director, Symbolic Systems Program, Stanford University</p>
-        </div>
-      </li>
-
-      <!-- SPEAKER: Tjaša Ferme -->
-      <li class="speaker" id="tjasa-ferme">
-        <div class="speaker-body">
-          <h3><a href="https://www.transformatheatre.com/" target="_blank" rel="noopener">Tja&scaron;a Ferme</a></h3>
-          <p class="role">Founding Artistic Director, Transforma Theatre</p>
-        </div>
-      </li>
-
-      <!-- SPEAKER: Joe Hollier -->
-      <li class="speaker" id="joe-hollier">
-        <div class="speaker-body">
-          <h3><a href="https://www.joehollier.com/" target="_blank" rel="noopener">Joe Hollier</a></h3>
-          <p class="role">Artist and co-founder, Light Phone</p>
-        </div>
-      </li>
+    <!-- PANEL I -->
+    <div class="panel">
+      <h3 class="panel-title" id="panel-1">Panel I: Sacred Machines</h3>
+      <p class="panel-about">AI, faith, and the future of the sacred.</p>
+      <ul class="speakers">
 
       <!-- SPEAKER: Bogna Konior -->
       <li class="speaker" id="bogna-konior">
-        <div class="speaker-body">
-          <h3><a href="https://bognamk.com/" target="_blank" rel="noopener">Bogna Konior</a></h3>
-          <p class="role">Assistant Professor of Media Theory, NYU Shanghai; author, <em>The Dark Forest Theory of the Internet</em></p>
-        </div>
+        <details>
+          <summary>
+            <span class="speaker-head">
+              <h4>Bogna Konior</h4>
+              <span class="role">Assistant Professor of Media Theory, NYU Shanghai; author, <em>The Dark Forest Theory of the Internet</em></span>
+            </span>
+          </summary>
+          <div class="bio">
+          <p>Bogna Konior is Assistant Professor of Media Theory and founding faculty at AI and Culture Center at NYU Shanghai. She is the author of <em>The Dark Forest Theory of the Internet</em> (Polity Press, 2025), a number 1 Amazon USA bestseller in Media Studies, which draws on the history of the search for extraterrestrial intelligence to build an original theory of the internet and AI as a first-contact scenario. She is also co-editor of <em>Machine Decision is not Final: China, and the History and Future of Artificial Intelligence</em> (Urbanomic, 2025), which reconstructs AI&rsquo;s intellectual history through Chinese thought. Her forthcoming book with MIT Press draws on 20th-century Eastern European intellectual history and the work of Stanis&lstrok;aw Lem to reimagine AI. She is Polish, and currently based between Shanghai, China and Kyiv, Ukraine, where she works in applied technological and cultural projects.</p>
+            <p class="links"><a href="https://bognamk.com/" target="_blank" rel="noopener">Website</a></p>
+          </div>
+        </details>
+      </li>
+
+      <!-- SPEAKER: Elizabeth Vish -->
+      <li class="speaker" id="elizabeth-vish">
+        <details>
+          <summary>
+            <span class="speaker-head">
+              <h4>Elizabeth Vish</h4>
+              <span class="role">Senior Director for International Cyber Engagement, Institute for Security and Technology</span>
+            </span>
+          </summary>
+          <div class="bio">
+          <p>Elizabeth Vish is IST&rsquo;s Senior Director for International Cyber Engagement and covers a range of topics related to the security of technology in global contexts. She regularly contributes to global discussions on cybersecurity best practices, including how the public and private sector can collaborate effectively to address cyber threats. Before joining IST, Elizabeth served as a member of the State Department&rsquo;s cyber foreign policy team and worked at the National Democratic Institute to strengthen democratic practices in sub-Saharan Africa. She has a Master&rsquo;s of Arts in International Relations with honors from the Johns Hopkins School of Advanced International Studies and a Bachelor of Arts in International Relations from Wheaton College (IL). She is a member of the elder board at her church in California&rsquo;s Central Coast.</p>
+            <p class="links"><a href="https://securityandtechnology.org/person/elizabeth-vish/" target="_blank" rel="noopener">IST profile</a></p>
+          </div>
+        </details>
       </li>
 
       <!-- SPEAKER: Tim McHenry -->
       <li class="speaker" id="tim-mchenry">
-        <div class="speaker-body">
-          <h3><a href="https://rubinmuseum.org/people/tim-mchenry/" target="_blank" rel="noopener">Tim McHenry</a></h3>
-          <p class="role">Curator, Dalai Lama Centre for Tibetan and Indian Ancient Wisdom</p>
-        </div>
+        <details>
+          <summary>
+            <span class="speaker-head">
+              <h4>Tim McHenry</h4>
+              <span class="role">Curator, Dalai Lama Centre for Tibetan and Indian Ancient Wisdom</span>
+            </span>
+          </summary>
+          <div class="bio">
+          <p>For twenty years, the Rubin Museum of Himalayan Art author, curator and Museum impresario Tim McHenry provided visitors with what Huffington Post has called &ldquo;some of the most original and inspired programs on the arts and consciousness in New York City.&rdquo; The integration of neuroscience with contemplative practice in the ground-breaking series <em>Brainwave</em> has given rise to such museum experiences of &lsquo;serious play&rsquo; such as the Dream-over, the Memory Palace, and The Game of Life. The Mandala Lab installation &ndash; which continues in workshop form &ndash; was the most complete representation of his beliefs in integrating science, Buddhist wisdom traditions and artistic innovation to emphasize empathetic experiential engagement as a means of heightening self-awareness and wellbeing.</p>
+            <p class="links"><a href="https://rubinmuseum.org/people/tim-mchenry/" target="_blank" rel="noopener">Rubin Museum profile</a></p>
+          </div>
+        </details>
       </li>
 
-      <!-- SPEAKER: Elizabeth Vish (role from a web search, CONFIRM) -->
-      <li class="speaker" id="elizabeth-vish">
-        <div class="speaker-body">
-          <h3><a href="https://securityandtechnology.org/person/elizabeth-vish/" target="_blank" rel="noopener">Elizabeth Vish</a></h3>
-          <p class="role">Cyber policy, Institute for Security and Technology</p>
-        </div>
+      </ul>
+    </div>
+
+    <!-- PANEL II -->
+    <div class="panel">
+      <h3 class="panel-title" id="panel-2">Panel II: Minds in the Loop</h3>
+      <p class="panel-about">Attention, consciousness, and belonging.</p>
+      <ul class="speakers">
+
+      <!-- SPEAKER: Joe Hollier -->
+      <li class="speaker" id="joe-hollier">
+        <details>
+          <summary>
+            <span class="speaker-head">
+              <h4>Joe Hollier</h4>
+              <span class="role">Artist and co-founder, Light Phone</span>
+            </span>
+          </summary>
+          <div class="bio">
+          <p>Joe Hollier is a multi-disciplinary artist and the cofounder of Light Phone. As an artist, his work has been commissioned by The Smithsonian and his client portfolio includes Nike, CNN, the Lincoln Center. With the Light Phone, he has helped usher in a new way of thinking about technology&rsquo;s role in our life. He studied design at the School of Visual Arts and lives in Brooklyn.</p>
+            <p class="links"><a href="https://www.joehollier.com/" target="_blank" rel="noopener">Website</a></p>
+          </div>
+        </details>
       </li>
 
-    </ul>
+      <!-- SPEAKER: Todd Davies -->
+      <li class="speaker" id="todd-davies">
+        <details>
+          <summary>
+            <span class="speaker-head">
+              <h4>Todd Davies</h4>
+              <span class="role">Associate Director and Lecturer, Symbolic Systems Program, Stanford University</span>
+            </span>
+          </summary>
+          <div class="bio">
+          <p>Todd Davies is the associate director and a lecturer in the Symbolic Systems Program at Stanford University. His current research interests are in governance design and the relationship between AI and humanity. In the past, he has published in the areas of digital democracy, deliberation, social decisions, information policy, collective behavior, human judgment, and AI reasoning. He has a Ph.D. in cognitive psychology, an M.S. in data analysis and statistical computing, and a B.S. in statistics, all from Stanford. He has also served as a computer scientist at the Artificial Intelligence Center, SRI International, assistant professor of psychology at Ko&ccedil; University in Istanbul, and faculty in residence at the Stanford Bing Overseas Studies Program in Oxford and a visiting fellow at Brasenose College.</p>
+            <p class="links"><a href="https://web.stanford.edu/~davies/" target="_blank" rel="noopener">Website</a></p>
+          </div>
+        </details>
+      </li>
+
+      <!-- SPEAKER: Tjaša Ferme -->
+      <li class="speaker" id="tjasa-ferme">
+        <details>
+          <summary>
+            <span class="speaker-head">
+              <h4>Tja&scaron;a Ferme</h4>
+              <span class="role">Founding Artistic Director, Transforma Theatre</span>
+            </span>
+          </summary>
+          <div class="bio">
+          <p>Tja&scaron;a Ferme is an award-winning actor, creator/playwright and 2024 NYSCA-awarded director. Her mission is to align forms of theater with current scientific research in neuroscience, AI, and epigenetics, involving audiences in meaningful and provocative interactive theatrical experiences.</p>
+          <p>She created <em>The Female Role Model Project</em>, blending interactive theatre with neuroscience, premiering Off-Broadway at 3-Legged-Dog Art and Technology Center, featured at the Ammerman Biennial of Arts and Technology, and mounted at Edinburgh Fringe for a full run (NYITA for Outstanding Innovative Design and Fast Company&rsquo;s honorary mention for World Changing Ideas Awards). In 2021 Ferme founded Science in Theatre Festival, commissioning three new theatre pieces based on science research, which sold out and was covered by Forbes, NPR and American Theatre Magazine. Science in Theatre Festival is now in its fourth year.</p>
+          <p>Tja&scaron;a recently created and directed <em>BIOADAPTED</em>, hailed by the New York Times as &ldquo;maverick creativity&rdquo; and &ldquo;sleekly designed, thoughtfully assembled.&rdquo; At the recent Science in Theatre Festival, which she also produced, she directed a play on xenobots (first programmable living cells) based on the research of Dr. Michael Levin from Tufts. Her work has been called &ldquo;Gender- and generation-transcending,&rdquo; &ldquo;Best 23 Shows of Edinburgh Fringe,&rdquo; &ldquo;Vanguard of Performing Arts&rdquo; and &ldquo;Nothing short of brilliant.&rdquo;</p>
+            <p class="links"><a href="https://www.transformatheatre.com/" target="_blank" rel="noopener">Transforma Theatre</a></p>
+          </div>
+        </details>
+      </li>
+
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- ============================================================
      PROGRAM / SCHEDULE
      From the event brief (Dec 2026).
+     The two panel rows link up to that panel's heading in Speakers.
      ============================================================ -->
 <section class="section" id="program">
   <div class="wrap medium">
     <h2 class="section-title">Program</h2>
     <!-- One <li class="slot"> per item: copy a line to add one -->
     <ol class="schedule">
-      <li class="slot"><span class="time">6:00 pm</span> <span class="what">Welcome &amp; mingling</span></li>
+      <li class="slot"><span class="time">6:00 pm</span> <span class="what">Welcome and mingling</span></li>
       <li class="slot"><span class="time">6:10 pm</span> <span class="what">Introduction by Professor David Kittay</span></li>
-      <li class="slot"><span class="time">6:15 pm</span> <span class="what">Panel I</span></li>
+      <li class="slot"><span class="time">6:15 pm</span> <span class="what"><a href="#panel-1">Panel I: Sacred Machines</a></span></li>
       <li class="slot"><span class="time">6:45 pm</span> <span class="what">Break</span></li>
       <li class="slot"><span class="time">6:55 pm</span> <span class="what">Documentary screening</span></li>
-      <li class="slot"><span class="time">7:10 pm</span> <span class="what">Panel II</span></li>
+      <li class="slot"><span class="time">7:10 pm</span> <span class="what"><a href="#panel-2">Panel II: Minds in the Loop</a></span></li>
       <li class="slot"><span class="time">7:45 pm</span> <span class="what">Discussion groups</span></li>
       <li class="slot"><span class="time">8:05 pm</span> <span class="what">Q&amp;A with all speakers</span></li>
       <li class="slot"><span class="time">8:20 pm</span> <span class="what">Closing and thanks</span></li>
@@ -205,6 +271,18 @@
     <h2 class="section-title">About the class</h2>
     <p>We are students in <em>Technology, Religion, Future</em> (RELI GU4616), a Columbia University seminar led by Professor David Kittay. Each new class takes up the same questions: How is technology changing religious and spiritual life? What might the future hold for both?</p>
     <p>Each semester, we bring those questions outside the classroom by hosting a public conference in New York City. This year, our conference's theme is <i>Dear 2050</i>. We hope you'll join us to bring our debates into the real world and leave behind a living time capsule of this turning point in human history.</p>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     PROFESSOR (part of About the class)
+     Bio.
+     ============================================================ -->
+<section class="section flush-top" id="professor">
+  <div class="wrap medium">
+    <h3 class="subhead">Professor David Kittay</h3>
+    <p><a href="https://religion.columbia.edu/content/david-kittay" target="_blank" rel="noopener">Dr. David Komodo Kittay</a> is a renowned scholar in the field, guiding this seminar and mentoring new cohorts each year. He translates exoteric and esoteric Buddhist texts, serves as a Tibet House US Board member, and founded The Harlem Clemente Course for the Humanities at the Drew Hamilton Houses on 143rd St. His vision and expertise anchor our explorations as students shape real-world discourse beyond the classroom.</p>
   </div>
 </section>
 

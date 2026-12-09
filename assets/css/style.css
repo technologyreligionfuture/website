@@ -219,6 +219,30 @@ p { margin: 0 0 1em; }
   mask-image: linear-gradient(#000 55%, transparent);
 }
 
+/* Hero motion: light travels down the lines. No dot ever moves; dots are only
+   lit and dimmed in turn. A veil in the background color
+   (assets/img/hero-flow.svg, also made by tools/make-hero-accents.py) lies
+   over the lines and dims them, except in short gaps where the dots show at
+   full strength. The veil steps down the page one dot at a time and repeats.
+   - Speed: the 20s is one full pass of the veil; smaller is faster.
+   - How dim the unlit dots are: VEIL in the generator.
+   - To stop the motion, delete this block (the lines then show as drawn).
+   It is off for visitors whose device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner::after {
+    content: "";
+    position: absolute; z-index: -3;
+    left: 0; right: 0; bottom: 0;
+    top: calc(-1 * var(--header-h));
+    pointer-events: none;
+    background: url("../img/hero-flow.svg") 50% 0 / 2800px 980px repeat-y;
+    animation: light-fall 20s steps(70) infinite;   /* 70 = the veil's height in dots */
+  }
+}
+@keyframes light-fall {
+  to { background-position: 50% 980px; }
+}
+
 .hero-title {
   font-size: clamp(4.5rem, 13vw, 11.9rem);
   font-weight: 400;
@@ -302,14 +326,37 @@ p { margin: 0 0 1em; }
   border-radius: 4px;
 }
 
-.speakers {
-  list-style: none; padding: 0; margin: 2rem 0 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem;
+/* One row per speaker; the row opens to show the bio */
+/* Panel heading above each group of speakers */
+.panel { margin-top: 2.25rem; }
+.panel + .panel { margin-top: 3.25rem; }
+.panel-title { font-size: 1.75rem; margin: 0 0 0.3rem; color: var(--peach); }
+.panel-about { margin: 0; color: var(--muted); }
+
+.speakers { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.speaker { border-top: 1px solid var(--rule); }
+.speaker:last-child { border-bottom: 1px solid var(--rule); }
+.speaker summary {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;                      /* hide the default triangle */
 }
-.speaker .avatar { width: 100%; margin-bottom: 1rem; }
-.speaker h3 { font-size: 1.4rem; margin-bottom: 0.35rem; }
-.speaker .role { font-size: 0.9rem; line-height: 1.5; color: var(--muted); margin: 0; }
-.speaker .bio { font-size: 0.92rem; margin: 0.75rem 0 0; }
+.speaker summary::-webkit-details-marker { display: none; }
+.speaker summary::after {                /* + when closed, minus when open */
+  content: "+";
+  font-size: 1.6rem; line-height: 1; color: var(--peach);
+  width: 1.5rem; text-align: center; flex: none;
+}
+.speaker details[open] summary::after { content: "\2212"; }
+.speaker summary:focus-visible { outline: 2px solid var(--peach); outline-offset: 4px; }
+.speaker .avatar { width: 4.5rem; flex: none; }
+.speaker-head { flex: 1; min-width: 0; }
+.speaker h4 { font-family: var(--display); font-weight: 500; font-size: 1.4rem; line-height: 1.25; margin: 0 0 0.3rem; }
+.speaker .role { display: block; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.speaker .bio { max-width: 46rem; padding: 0 0 1.4rem; }
+.speaker .bio p { font-size: 0.95rem; margin: 0 0 0.8rem; }
+.speaker .bio p:last-child { margin-bottom: 0; }
 
 /* ---------- Program ---------- */
 
@@ -321,10 +368,13 @@ p { margin: 0 0 1em; }
 }
 .slot:last-child { border-bottom: 1px solid var(--rule); }
 .slot .time {
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 0.95rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--peach);
 }
 .slot .what { font-family: var(--display); font-size: 1.35rem; line-height: 1.3; }
+/* Panel rows link to the panel's heading in Speakers */
+.slot .what a { text-decoration-color: var(--peach); text-decoration-thickness: 1px; }
+.slot .what a:hover, .slot .what a:active { color: var(--peach); }
 
 /* ---------- Venue ---------- */
 
@@ -341,10 +391,6 @@ p { margin: 0 0 1em; }
 .copyright { font-size: 0.85rem; color: rgba(247, 245, 251, 0.75); }
 
 /* ---------- Responsive ---------- */
-
-@media (max-width: 900px) {
-  .speakers { grid-template-columns: 1fr 1fr; }
-}
 
 @media (max-width: 720px) {
   /* On phones the header is just the menu: the "Dear 2050" wordmark and the

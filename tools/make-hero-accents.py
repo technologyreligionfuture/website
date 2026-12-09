@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""One-off generator for assets/img/hero-accents.svg (not a build step).
+"""One-off generator for assets/img/hero-accents.svg and hero-flow.svg
+(not a build step).
 
 Draws the brighter, colored dots in the home page hero, on the same grid as
 the faint dots drawn in CSS (see "Hero" in assets/css/style.css).
@@ -10,6 +11,13 @@ every other grid column. In the middle they are short, so they stop above the
 together they frame the title like an arch. Color sweeps from peach on the
 left through pink to lavender on the right, with some white lines mixed in.
 Each line has at most a couple of short breaks and dims toward its end.
+
+hero-flow.svg is a veil in the page's background color: a strip over every
+line that dims its dots, with gaps (streaks) where the dots show at full
+strength. The page lays it over the lines and steps it down one dot at a time
+(see "Hero motion" in style.css), so light appears to travel down the lines
+while the dots themselves never move. Its top and bottom edges match up, so
+it can repeat forever.
 
 To get a different arrangement, change SEED (or the numbers below) and run
 from the repo root:   python3 tools/make-hero-accents.py
@@ -76,3 +84,38 @@ svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="
        % (w, h, w, h, RADIUS * 2, paths))
 open("assets/img/hero-accents.svg", "w").write(svg)
 print(sum(len(v) for v in dots.values()), "dots,", w, "x", h, "px,", len(svg), "bytes")
+
+# ---- hero-flow.svg: the veil that dims the dots, with gaps that light them ----
+FLOW_ROWS = 70              # height in dots; must match the steps() count in style.css
+VEIL = 0.45                 # how much the veil dims a dot (0 = not at all, 1 = hides it)
+NIGHT = "#06070f"           # the page background; must match --night in style.css
+STREAKS = (0, 2)            # lit streaks per column (random between these)
+STREAK_LEN = (5, 20)        # length of a lit streak in dots
+frnd = random.Random(SEED + 1)
+runs = {}   # veil opacity -> list of (col, first row, number of rows)
+for col in range(0, COLS + 1, STEP):
+    light = [0.0] * FLOW_ROWS                     # 1 = fully lit, 0 = fully veiled
+    for _ in range(frnd.randint(*STREAKS)):
+        n = frnd.randint(*STREAK_LEN)
+        head = frnd.randrange(FLOW_ROWS)          # the lowest, brightest dot
+        for i in range(n):                        # full at the head, fading up the tail
+            r = (head - i) % FLOW_ROWS
+            light[r] = max(light[r], round((1 - (i / n) ** 1.3) * 5) / 5)
+    r = 0
+    while r < FLOW_ROWS:
+        e = r
+        while e < FLOW_ROWS and light[e] == light[r]:
+            e += 1
+        if light[r] < 1:
+            runs.setdefault(round(VEIL * (1 - light[r]), 3), []).append((col, r, e - r))
+        r = e
+fh = FLOW_ROWS * PITCH
+veil = "".join(
+    '<path d="%s" stroke-opacity="%g"/>'
+    % ("".join("M%d %dv%d" % (c * PITCH, r * PITCH, n * PITCH) for c, r, n in v), op)
+    for op, v in sorted(runs.items()))
+flow = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">'
+        '<!-- Veil for the hero motion; made by tools/make-hero-accents.py -->'
+        '<g fill="none" stroke="%s" stroke-width="%d">%s</g></svg>\n' % (w, fh, w, fh, NIGHT, PITCH, veil))
+open("assets/img/hero-flow.svg", "w").write(flow)
+print("hero-flow.svg:", sum(len(v) for v in runs.values()), "pieces,", w, "x", fh, "px,", len(flow), "bytes")
