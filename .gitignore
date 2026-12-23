@@ -15,10 +15,16 @@ assets/*
 !assets/css/
 !assets/img/
 assets/img/*
+!assets/img/event/
 !assets/img/speakers/
 !assets/img/sponsors/
 !assets/img/hero-accents.svg
 !assets/img/hero-flow.svg
+
+# Photos page: its gallery script (the rest of assets/js/ stays local)
+!assets/js/
+assets/js/*
+!assets/js/photos.js
 
 # Screenshots and design source files, anywhere
 Screenshot*.png
